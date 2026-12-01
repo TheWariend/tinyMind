@@ -1,0 +1,4 @@
+system,correct,tasks,accuracy_pct
+Resolve-4B,202,231,87.45
+Jev 1.13.0,200,231,86.58
+Qwen3.5-4B (same decision setup),185,231,80.09

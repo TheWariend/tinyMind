@@ -1,0 +1,3 @@
+condition,tasks,training_runs,questions_per_task,outcomes,learn_from,check_on,resolve_4b_accuracy_pct,with_updater_accuracy_pct,gain_pp,ci95_low_pp,ci95_high_pp,runs_improved,tasks_up,tasks_down
+All outcomes correct,53,4,64,32,24,8,66.33,69.19,2.86,1.14,5.01,4,25,9
+1 in 5 outcomes wrong,53,4,64,32,24,8,66.33,68.67,2.33,0.54,4.45,4,20,15
