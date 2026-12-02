@@ -9,7 +9,7 @@ The research lab of [TheWariend](https://thewariend.com)
 [![Website](https://img.shields.io/badge/Website-thewariend.com-111111?style=flat-square)](https://thewariend.com)
 [![Model](https://img.shields.io/badge/Model-Resolve--4B-2f5d50?style=flat-square)](#resolve-4b)
 [![Learning](https://img.shields.io/badge/Learns%20with-Experience%20Updater-b8741a?style=flat-square)](#how-it-learns-the-experience-updater)
-[![Result](https://img.shields.io/badge/Unseen%20tasks-%2B2.86%20pp-3b6ea5?style=flat-square)](#results)
+[![Result](https://img.shields.io/badge/Unseen%20tasks-%2B3.82%20pp-3b6ea5?style=flat-square)](#results)
 [![JevBench](https://img.shields.io/badge/JevBench-202%2F231-555555?style=flat-square)](#jevbench)
 
 </div>
@@ -49,14 +49,14 @@ The Experience Updater is a learned network that turns experience into weights. 
 
 ### Results
 
-On 53 decision tasks held out from training by source dataset, a workflow reports 32 outcomes. The updater adapts Resolve-4B from the older 24 and keeps the adaptation only if it improves the newest 8.
+On 53 decision tasks held out from training by source dataset, a workflow reports 32 outcomes. The updater adapts Resolve-4B from the older 24 and keeps the adaptation only if it improves the newest 8. On 27 of those tasks the answers were also renamed to labels that only the outcomes explain.
 
-| Reported outcomes | Resolve-4B | Resolve-4B, adapted | Change | 95% CI |
+| Tasks | Resolve-4B | Resolve-4B, adapted | Change | 95% CI |
 |---|---|---|---|---|
-| All correct | 66.33% | 69.19% | **+2.86 pp** | [+1.14, +5.01] |
-| 1 in 5 wrong | 66.33% | 68.67% | **+2.33 pp** | [+0.54, +4.45] |
+| Decision tasks | 66.33% | 70.15% | **+3.82 pp** | [+1.75, +6.18] |
+| Company-specific labels | 39.00% | 49.55% | **+10.55 pp** | [+4.89, +17.53] |
 
-<sub>53 unseen tasks · 64 questions per task · 4 training runs, all improved · 2 feedback draws per task · intervals resample tasks.</sub>
+<sub>Guard on · 64 questions per task · 2 training runs, both improved · 2 feedback draws per task · intervals resample tasks. Second version of the updater (December 2026): top 8 layers, 3 update steps, 24.2M parameters.</sub>
 
 ## Data
 
