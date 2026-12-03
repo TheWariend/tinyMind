@@ -9,7 +9,7 @@ The research lab of [TheWariend](https://thewariend.com)
 [![Website](https://img.shields.io/badge/Website-thewariend.com-111111?style=flat-square)](https://thewariend.com)
 [![Model](https://img.shields.io/badge/Model-Resolve--4B-2f5d50?style=flat-square)](#resolve-4b)
 [![Learning](https://img.shields.io/badge/Learns%20with-Experience%20Updater-b8741a?style=flat-square)](#how-it-learns-the-experience-updater)
-[![Result](https://img.shields.io/badge/Unseen%20tasks-66%25%20%E2%86%92%2075%25-3b6ea5?style=flat-square)](#learning-past-decisions-in-the-weights)
+[![Result](https://img.shields.io/badge/Unseen%20tasks-66%25%20%E2%86%92%2070.5%25-3b6ea5?style=flat-square)](#learning-past-decisions-in-the-weights)
 [![Tokens](https://img.shields.io/badge/vs%20prompt-10%C3%97%20fewer%20tokens-3b6ea5?style=flat-square)](#learning-past-decisions-in-the-weights)
 [![JevBench](https://img.shields.io/badge/JevBench-202%2F231-555555?style=flat-square)](#jevbench)
 
@@ -61,25 +61,25 @@ On 53 decision tasks held out from training by source dataset, a workflow report
 
 ### Learning past decisions in the weights
 
-Resolve-4B can also write past decisions straight into one layer of its weights, in a single step with no training run. We compared it with pasting the same past decisions into every prompt, on 12 new decision workflows whose rules are never written down (support routing, refunds, fraud review, leave requests and more), 64 new questions each:
+The Experience Updater writes past decisions straight into one layer of Resolve-4B's weights, in about 2 seconds with no training run: a learned network predicts the change each past decision needs, and the strength is chosen from the past decisions alone. We compared it with pasting the same past decisions into every prompt, on 12 new decision workflows whose rules are never written down (support routing, refunds, fraud review, leave requests and more), 64 new questions each:
 
 | Past decisions | In the prompt | In the weights | Prompt tokens per decision |
 |---|---|---|---|
-| None | 40.8% | 40.8% | |
-| 8 | 67.2% | 58.9% | |
-| **32** | 77.2% | **74.2%** | ~1,530 vs **143** |
-| 128 | | **80.5%** | |
+| None | 40.8% | 40.6% | |
+| 8 | 67.2% | 47.5% | |
+| **32** | 77.2% | **65.6%** | ~1,530 vs **143** |
+| 128 | | **79.3%** | |
 
-Nearly the accuracy of the prompt, with about 10× fewer tokens, and it keeps improving with more experience.
+About 10× fewer tokens per decision, and it keeps improving with more experience: 128 past decisions reach 79.3%.
 
 On the same 53 unseen decision tasks, 32 past decisions written into the weights raised accuracy on new questions:
 
 | Tasks | Before | After | Change | 95% CI | Tasks improved |
 |---|---|---|---|---|---|
-| Decision tasks | 66.1% | 75.1% | **+8.9 pp** | [+5.4, +13.0] | 40 of 53 |
-| Company-specific labels | 44.7% | 67.5% | **+22.7 pp** | [+15.9, +30.0] | 23 of 27 |
+| Decision tasks | 66.1% | 70.5% | **+4.5 pp** | [+1.4, +7.8] | 30 of 53 |
+| Company-specific labels | 44.7% | 67.9% | **+23.2 pp** | [+15.2, +31.4] | 22 of 27 |
 
-<sub>One order of past decisions per task · questions always new to the model · intervals resample tasks. Writing a workflow's past decisions takes 0.003 s, learning about 2 s per decision on an NVIDIA T4, and decisions run 5–8% slower. Resolve-4B's original weights are kept.</sub>
+<sub>One order of past decisions per task · questions always new to the model · intervals resample tasks. Learning and writing 32 past decisions takes about 2 s on an NVIDIA A100. Resolve-4B's original weights are kept.</sub>
 
 ## Data
 
