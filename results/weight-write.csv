@@ -1,0 +1,11 @@
+test,condition,past_decisions,accuracy_pct,tokens_per_decision,tasks
+hidden_rules,before,0,40.8,,12
+hidden_rules,prompt,8,67.2,,12
+hidden_rules,weights,8,58.9,,12
+hidden_rules,prompt,32,77.2,1532,12
+hidden_rules,weights,32,74.2,143,12
+hidden_rules,weights,128,80.5,,12
+real_tasks,before,0,66.1,,53
+real_tasks,weights,32,75.1,,53
+company_labels,before,0,44.7,,27
+company_labels,weights,32,67.5,,27
