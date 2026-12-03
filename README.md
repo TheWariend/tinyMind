@@ -87,4 +87,4 @@ Results reported above are available in [`results/`](results/).
 
 ## Contact
 
-For research collaboration or access, reach us through [thewariend.com](https://thewariend.com/research/tinymind/resolve-4b/book).
+For research collaboration or access, [get early access](https://thewariend.com/research/tinymind/resolve-4b/early-access).
