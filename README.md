@@ -9,7 +9,7 @@ The research lab of [TheWariend](https://thewariend.com)
 [![Website](https://img.shields.io/badge/Website-thewariend.com-111111?style=flat-square)](https://thewariend.com)
 [![Model](https://img.shields.io/badge/Model-Resolve--4B-2f5d50?style=flat-square)](#resolve-4b)
 [![Learning](https://img.shields.io/badge/Learns%20with-Experience%20Updater-b8741a?style=flat-square)](#how-it-learns-the-experience-updater)
-[![Result](https://img.shields.io/badge/Unseen%20tasks-66%25%20%E2%86%92%2070.5%25-3b6ea5?style=flat-square)](#learning-past-decisions-in-the-weights)
+[![Result](https://img.shields.io/badge/New%20workflows-41%25%20%E2%86%92%2079%25-3b6ea5?style=flat-square)](#learning-past-decisions-in-the-weights)
 [![Tokens](https://img.shields.io/badge/vs%20prompt-10%C3%97%20fewer%20tokens-3b6ea5?style=flat-square)](#learning-past-decisions-in-the-weights)
 [![JevBench](https://img.shields.io/badge/JevBench-202%2F231-555555?style=flat-square)](#jevbench)
 
@@ -70,7 +70,7 @@ The Experience Updater writes past decisions straight into one layer of Resolve-
 | **32** | 77.2% | **65.6%** | ~1,530 vs **143** |
 | 128 | | **79.3%** | |
 
-About 10× fewer tokens per decision, and it keeps improving with more experience: 128 past decisions reach 79.3%.
+About 10× fewer tokens per decision, and it keeps improving with more experience: 128 past decisions reach **79.3%**. A second test with new cases and a new order of past decisions reached **79.7%**, and 75.5% on 12 further generated workflows with hidden rules.
 
 On the same 53 unseen decision tasks, 32 past decisions written into the weights raised accuracy on new questions:
 

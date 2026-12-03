@@ -9,3 +9,7 @@ real_tasks,before,0,66.1,,53
 real_tasks,weights,32,70.5,,53
 company_labels,before,0,44.7,,27
 company_labels,weights,32,67.9,,27
+hidden_rules_repeat,before,0,41.8,,12
+hidden_rules_repeat,weights,128,79.7,,12
+real_tasks_repeat,before,0,68.6,,53
+real_tasks_repeat,weights,32,71.8,,53
