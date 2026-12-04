@@ -10,7 +10,7 @@ The research lab of [TheWariend](https://thewariend.com)
 [![Model](https://img.shields.io/badge/Model-Resolve--4B-2f5d50?style=flat-square)](#resolve-4b)
 [![Learning](https://img.shields.io/badge/Learns%20with-Experience%20Updater-b8741a?style=flat-square)](#how-it-learns-the-experience-updater)
 [![Result](https://img.shields.io/badge/New%20workflows-41%25%20%E2%86%92%2079%25-3b6ea5?style=flat-square)](#results)
-[![Tokens](https://img.shields.io/badge/vs%20prompt-10%C3%97%20fewer%20tokens-3b6ea5?style=flat-square)](#results)
+[![Tokens](https://img.shields.io/badge/vs%20prompt-12%C3%97%20fewer%20tokens-3b6ea5?style=flat-square)](#results)
 [![JevBench](https://img.shields.io/badge/JevBench-202%2F231-555555?style=flat-square)](#jevbench)
 
 </div>
@@ -57,16 +57,18 @@ On 12 new decision workflows whose rules are never written down (support routing
 | None | 40.8% | 40.6% | |
 | 8 | 67.2% | 47.5% | |
 | 32 | 77.2% | 65.6% | ~1,530 vs **143** |
-| **128** | | **79.3%** | |
+| 128 | **85.8%** | 79.3% | ~5,700 vs **143** |
 
-It keeps improving with more experience, at about 10× fewer tokens per decision. A second test with new cases and a new order of past decisions reached **79.7%**, and 75.5% on 12 further generated workflows with hidden rules.
+On these hidden-rule workflows the prompt stays more accurate, but its cost grows with every decision. The change in the weights keeps improving with more experience while every decision reads 143 tokens. A second test with new cases and a new order of past decisions reached **79.7%**, and 75.5% on 12 further generated workflows with hidden rules.
 
-On 53 real decision tasks held out from training by source dataset, 32 past decisions raised accuracy on new questions:
+On 53 real decision tasks held out from training by source dataset, with the same 32 past decisions in the prompt or in the weights:
 
-| Tasks | Before | After | Change | 95% CI | Tasks improved |
-|---|---|---|---|---|---|
-| Decision tasks | 66.1% | 70.5% | **+4.5 pp** | [+1.4, +7.8] | 30 of 53 |
-| Company-specific labels | 44.7% | 67.9% | **+23.2 pp** | [+15.2, +31.4] | 22 of 27 |
+| Tasks | Before | In the prompt | In the weights | Change | 95% CI | Prompt tokens per decision |
+|---|---|---|---|---|---|---|
+| Decision tasks | 66.1% | 70.3% | **70.5%** | **+4.5 pp** | [+1.4, +7.8] | ~2,460 vs **212** |
+| Company-specific labels | 44.7% | 63.3% | **67.9%** | **+23.2 pp** | [+15.2, +31.4] | ~2,400 vs **173** |
+
+The same accuracy as the prompt on real tasks at about 12× fewer tokens, and ahead of it on company-specific labels.
 
 <sub>One order of past decisions per task · questions always new to the model · intervals resample tasks. Second test on new rows: decision tasks 68.6% → 71.8%, company-specific labels 41.5% → 68.9%. Learning and writing 32 past decisions takes about 2 s on an NVIDIA A100. Resolve-4B's original weights are kept.</sub>
 
