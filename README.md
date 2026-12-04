@@ -57,7 +57,7 @@ On 53 decision tasks held out from training by source dataset, a workflow report
 | Decision tasks | 66.33% | 70.15% | **+3.82 pp** | [+1.75, +6.18] |
 | Company-specific labels | 39.00% | 49.55% | **+10.55 pp** | [+4.89, +17.53] |
 
-<sub>Guard on · 64 questions per task · 2 training runs, both improved · 2 feedback draws per task · intervals resample tasks. Second version of the updater (December 2026): top 8 layers, 3 update steps, 24.2M parameters.</sub>
+<sub>Guard on · 64 questions per task · 2 training runs, both improved · 2 feedback draws per task · intervals resample tasks. Updater: top 8 layers, 3 update steps, 24.2M parameters.</sub>
 
 ### Learning past decisions in the weights
 
