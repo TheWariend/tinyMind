@@ -72,6 +72,10 @@ The same accuracy as the prompt on real tasks at about 12× fewer tokens, and ah
 
 <sub>One order of past decisions per task · questions always new to the model · intervals resample tasks. Second test on new rows: decision tasks 68.6% → 71.8%, company-specific labels 41.5% → 68.9%. Learning and writing 32 past decisions takes about 2 s on an NVIDIA A100. Resolve-4B's original weights are kept.</sub>
 
+## Paper
+
+Mazin, M. *The Experience Updater: Models That Learn From Past Decisions.* Preprint, Zenodo, 2026. [doi:10.5281/zenodo.24841645](https://doi.org/10.5281/zenodo.24841645)
+
 ## Data
 
 Results reported above are available in [`results/`](results/).
