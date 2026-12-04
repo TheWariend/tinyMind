@@ -1,3 +1,0 @@
-condition,tasks,training_runs,questions_per_task,outcomes,learn_from,check_on,resolve_4b_accuracy_pct,with_updater_accuracy_pct,gain_pp,ci95_low_pp,ci95_high_pp,runs_improved,tasks_up,tasks_down
-Decision tasks (guard on),53,2,64,32,24,8,66.33,70.15,3.82,1.75,6.18,2,27,10
-Company-specific labels (guard on),27,2,64,32,24,8,39.00,49.55,10.55,4.89,17.53,2,18,2

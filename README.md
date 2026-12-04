@@ -9,8 +9,8 @@ The research lab of [TheWariend](https://thewariend.com)
 [![Website](https://img.shields.io/badge/Website-thewariend.com-111111?style=flat-square)](https://thewariend.com)
 [![Model](https://img.shields.io/badge/Model-Resolve--4B-2f5d50?style=flat-square)](#resolve-4b)
 [![Learning](https://img.shields.io/badge/Learns%20with-Experience%20Updater-b8741a?style=flat-square)](#how-it-learns-the-experience-updater)
-[![Result](https://img.shields.io/badge/New%20workflows-41%25%20%E2%86%92%2079%25-3b6ea5?style=flat-square)](#learning-past-decisions-in-the-weights)
-[![Tokens](https://img.shields.io/badge/vs%20prompt-10%C3%97%20fewer%20tokens-3b6ea5?style=flat-square)](#learning-past-decisions-in-the-weights)
+[![Result](https://img.shields.io/badge/New%20workflows-41%25%20%E2%86%92%2079%25-3b6ea5?style=flat-square)](#results)
+[![Tokens](https://img.shields.io/badge/vs%20prompt-10%C3%97%20fewer%20tokens-3b6ea5?style=flat-square)](#results)
 [![JevBench](https://img.shields.io/badge/JevBench-202%2F231-555555?style=flat-square)](#jevbench)
 
 </div>
@@ -19,7 +19,7 @@ The research lab of [TheWariend](https://thewariend.com)
 
 **A model that changes its weights through experience.**
 
-Models are trained once, then frozen. Everything they meet after that, every decision and every outcome, is lost to them. Resolve-4B keeps learning: as a workflow reports how its decisions turned out, those outcomes are written into its weights.
+Models are trained once, then frozen. Everything they meet after that, every decision and every outcome, is lost to them. Resolve-4B keeps learning: a workflow's past decisions are written into its weights.
 
 Give Resolve-4B a piece of evidence, a question, and the answers it may give. It returns a decision with a calibrated probability for each answer. It is post-trained from [Qwen3.5-4B](https://huggingface.co/Qwen/Qwen3.5-4B) and runs locally on a MacBook Air.
 
@@ -28,7 +28,7 @@ Give Resolve-4B a piece of evidence, a question, and the answers it may give. It
 | Parameters | 4B |
 | Input | Evidence, a question, allowed answers |
 | Output | A decision, with a probability per answer |
-| Learns from | Outcomes your workflow reports |
+| Learns from | Your workflow's past decisions |
 
 ### JevBench
 
@@ -40,46 +40,35 @@ On 2,359 held-out decisions, its stated probabilities match its observed accurac
 
 ## How it learns: the Experience Updater
 
-![Outcomes pass through the Experience Updater and a guard, and become weight changes in the top layers of Resolve-4B](figures/experience-updater.png)
+![Past decisions flow into the Experience Updater, which writes a change into one layer of Resolve-4B; the original weights are kept](figures/experience-updater.png)
 
-The Experience Updater is a learned network that turns experience into weights. Given what Resolve-4B saw and how it turned out, it writes a change directly into the model's layers. The original weights are never overwritten. The updater has learned how to update the model.
+The Experience Updater is a learned network, 7.9M parameters, that turns experience into weights. From a workflow's past decisions, it writes one change into one layer of Resolve-4B, in about 2 seconds, with no training run. The original weights are never overwritten. The updater has learned how to update the model.
 
-- **Weights, not prompts.** Experience becomes a change to the model's own layers, computed in seconds. Nothing is added to the context.
-- **Learned, not hand-designed.** The update rule is itself trained, end to end, on how much the adapted model improves, across many tasks, so it adapts Resolve-4B to tasks it has never seen.
-- **Private, guarded, reversible.** Every adaptation belongs to one workflow, is bounded in size, and is kept only if it improves on the most recent outcomes. A reset restores the original model at once.
+- **Weights, not prompts.** Past decisions become a change to the model's own layer. Every decision reads the same short prompt.
+- **Learned, not hand-designed.** The updater is meta-trained across many workflows with the real model in the loss, so it adapts Resolve-4B to workflows it has never seen.
+- **Private, checked, reversible.** Every change belongs to one workflow. Before it is used, the updater learns from half of the workflow's past decisions and checks on the other half to set its strength. Deleting the change restores the original model.
 
 ### Results
 
-On 53 decision tasks held out from training by source dataset, a workflow reports 32 outcomes. The updater adapts Resolve-4B from the older 24 and keeps the adaptation only if it improves the newest 8. On 27 of those tasks the answers were also renamed to labels that only the outcomes explain.
-
-| Tasks | Resolve-4B | Resolve-4B, adapted | Change | 95% CI |
-|---|---|---|---|---|
-| Decision tasks | 66.33% | 70.15% | **+3.82 pp** | [+1.75, +6.18] |
-| Company-specific labels | 39.00% | 49.55% | **+10.55 pp** | [+4.89, +17.53] |
-
-<sub>Guard on · 64 questions per task · 2 training runs, both improved · 2 feedback draws per task · intervals resample tasks. Updater: top 8 layers, 3 update steps, 24.2M parameters.</sub>
-
-### Learning past decisions in the weights
-
-The Experience Updater writes past decisions straight into one layer of Resolve-4B's weights, in about 2 seconds with no training run: a learned network predicts the change each past decision needs, and the strength is chosen from the past decisions alone. We compared it with pasting the same past decisions into every prompt, on 12 new decision workflows whose rules are never written down (support routing, refunds, fraud review, leave requests and more), 64 new questions each:
+On 12 new decision workflows whose rules are never written down (support routing, refunds, fraud review, leave requests and more), 64 new questions each, against pasting the same past decisions into every prompt:
 
 | Past decisions | In the prompt | In the weights | Prompt tokens per decision |
 |---|---|---|---|
 | None | 40.8% | 40.6% | |
 | 8 | 67.2% | 47.5% | |
-| **32** | 77.2% | **65.6%** | ~1,530 vs **143** |
-| 128 | | **79.3%** | |
+| 32 | 77.2% | 65.6% | ~1,530 vs **143** |
+| **128** | | **79.3%** | |
 
-About 10× fewer tokens per decision, and it keeps improving with more experience: 128 past decisions reach **79.3%**. A second test with new cases and a new order of past decisions reached **79.7%**, and 75.5% on 12 further generated workflows with hidden rules.
+It keeps improving with more experience, at about 10× fewer tokens per decision. A second test with new cases and a new order of past decisions reached **79.7%**, and 75.5% on 12 further generated workflows with hidden rules.
 
-On the same 53 unseen decision tasks, 32 past decisions written into the weights raised accuracy on new questions:
+On 53 real decision tasks held out from training by source dataset, 32 past decisions raised accuracy on new questions:
 
 | Tasks | Before | After | Change | 95% CI | Tasks improved |
 |---|---|---|---|---|---|
 | Decision tasks | 66.1% | 70.5% | **+4.5 pp** | [+1.4, +7.8] | 30 of 53 |
 | Company-specific labels | 44.7% | 67.9% | **+23.2 pp** | [+15.2, +31.4] | 22 of 27 |
 
-<sub>One order of past decisions per task · questions always new to the model · intervals resample tasks. Learning and writing 32 past decisions takes about 2 s on an NVIDIA A100. Resolve-4B's original weights are kept.</sub>
+<sub>One order of past decisions per task · questions always new to the model · intervals resample tasks. Second test on new rows: decision tasks 68.6% → 71.8%, company-specific labels 41.5% → 68.9%. Learning and writing 32 past decisions takes about 2 s on an NVIDIA A100. Resolve-4B's original weights are kept.</sub>
 
 ## Data
 
